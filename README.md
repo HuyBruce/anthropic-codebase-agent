@@ -2,9 +2,8 @@
 
 A small, inspectable AI agent built from scratch with the Anthropic Messages API.
 
-The agent is designed for one strong portfolio use case: point it at a local
-repo, ask a question, and let it use tools to list files, read files, search
-text, and store durable project memory.
+Point it at a local repo, ask a question, and let it use tools to list files,
+read files, search text, and store durable project memory.
 
 ## Why This Project Exists
 
@@ -45,7 +44,7 @@ Edit `.env`:
 
 ```text
 ANTHROPIC_API_KEY=your_key_here
-ANTHROPIC_MODEL=claude-sonnet-4-20250514
+ANTHROPIC_MODEL=claude-sonnet-5-6
 AGENT_WORKSPACE=.
 ```
 
@@ -111,20 +110,6 @@ User prompt
   -> local ToolRegistry
   -> tool_result blocks
   -> final answer
-```
-
-## Portfolio Description
-
-Short CV bullet:
-
-```text
-Built a local codebase investigation agent from scratch using Anthropic Messages API tool calling, workspace-safe file tools, SQLite memory, and an interactive Python CLI.
-```
-
-Longer project description:
-
-```text
-Designed and implemented a small autonomous codebase agent with a custom tool registry, Anthropic tool-use loop, local memory, and path-sandboxed file inspection. Added offline tests for path safety, search, and memory behavior, plus documentation and reproducible demo commands.
 ```
 
 ## Next Improvements

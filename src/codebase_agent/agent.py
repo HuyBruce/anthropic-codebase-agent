@@ -18,6 +18,11 @@ Rules:
 - Never read outside the configured workspace.
 """
 
+STOP_NOTES = {
+    "max_tokens": "The answer was cut off. Raise AGENT_MAX_TOKENS or narrow the task.",
+    "refusal": "The model declined this request.",
+}
+
 
 class CodebaseAgent:
     def __init__(self, config: AgentConfig) -> None:
@@ -42,6 +47,10 @@ class CodebaseAgent:
                 tools=self.tools.schemas(),
             )
             content = response.get("content", [])
+            stop_reason = response.get("stop_reason")
+            if stop_reason in STOP_NOTES:
+                # Not added to the history: a cut-off tool call would break the next request.
+                return "\n".join(filter(None, [self._collect_text(content), STOP_NOTES[stop_reason]]))
             self.messages.append({"role": "assistant", "content": content})
 
             tool_uses = [block for block in content if block.get("type") == "tool_use"]

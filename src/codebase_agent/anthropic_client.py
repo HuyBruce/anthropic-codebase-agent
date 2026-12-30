@@ -15,7 +15,7 @@ class AnthropicClient:
 
     endpoint = "https://api.anthropic.com/v1/messages"
 
-    def __init__(self, api_key: str, model: str, max_tokens: int = 1600) -> None:
+    def __init__(self, api_key: str, model: str, max_tokens: int = 8000) -> None:
         self.api_key = api_key
         self.model = model
         self.max_tokens = max_tokens

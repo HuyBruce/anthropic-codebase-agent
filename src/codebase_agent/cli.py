@@ -33,7 +33,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--model",
-        help="Anthropic model name. Defaults to ANTHROPIC_MODEL or claude-sonnet-4-20250514.",
+        help="Anthropic model name. Defaults to ANTHROPIC_MODEL or claude-sonnet-5-6.",
     )
     parser.add_argument(
         "--doctor",

@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-DEFAULT_MODEL = "claude-sonnet-4-20250514"
+DEFAULT_MODEL = "claude-sonnet-5-6"
 PLACEHOLDER_API_KEYS = {
     "",
     "your_anthropic_api_key_here",
@@ -35,7 +35,7 @@ class AgentConfig:
     model: str
     workspace: Path
     memory_db: Path
-    max_tokens: int = 1600
+    max_tokens: int = 8000
     max_turns: int = 8
 
     @classmethod
@@ -58,7 +58,7 @@ class AgentConfig:
             model=model,
             workspace=workspace,
             memory_db=memory_db,
-            max_tokens=int(os.getenv("AGENT_MAX_TOKENS", "1600")),
+            max_tokens=int(os.getenv("AGENT_MAX_TOKENS", "8000")),
             max_turns=int(os.getenv("AGENT_MAX_TURNS", "8")),
         )
 
